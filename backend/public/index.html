@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ledger Audit — ERP Blockchain System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+<style>
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 12px;
+    background: rgba(255,255,255,.035);
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(73,214,199,.12);
+    color: #49d6c7;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.user-info {
+    min-width: 90px;
+}
+
+.user-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-meta {
+    margin-top: 2px;
+    font-size: 10px;
+    opacity: .58;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.separator {
+    margin: 0 3px;
+}
+
+.logout-btn {
+    border: 1px solid rgba(255,255,255,.12);
+    background: transparent;
+    color: inherit;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    border-color: rgba(255,255,255,.25);
+}
+
+@media (max-width: 850px) {
+    .header-actions {
+        justify-content: flex-start;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="topbar">
+
+    <div>
+        <div class="eyebrow">
+            BLOCKCHAIN-BASED ERP TRANSACTION INTEGRITY
+            — HYPERLEDGER FABRIC
+        </div>
+
+        <h1>Ledger Audit</h1>
+
+        <div class="subtitle">
+            Policy-adaptive transaction integrity &amp; auditability
+        </div>
+    </div>
+
+    <div class="header-actions">
+
+        <div class="status-pill" id="networkStatus">
+            <span class="dot"></span>
+            Connected — Fabric Network
+        </div>
+
+        <div class="user-panel" id="userPanel">
+            <div class="user-avatar">U</div>
+
+            <div class="user-info">
+                <div class="user-name" id="currentUsername">
+                    User
+                </div>
+
+                <div class="user-meta">
+                    <span id="currentRole">USER</span>
+                    <span class="separator">·</span>
+                    <span id="currentOrganization">Org1</span>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn" type="button">
+                Logout
+            </button>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats">
+
+    <div class="stat total">
+        <div class="label">Total Transactions</div>
+
+        <div class="value" id="totalTransactions">
+            0
+        </div>
+
+        <div class="foot">
+            Recorded in ERP system
+        </div>
+    </div>
+
+
+    <div class="stat approved">
+        <div class="label">Approved</div>
+
+        <div class="value" id="approvedTransactions">
+            0
+        </div>
+
+        <div class="foot">
+            Cleared policy engine
+        </div>
+    </div>
+
+
+    <div class="stat pending">
+        <div class="label">Pending</div>
+
+        <div class="value" id="pendingTransactions">
+            0
+        </div>
+
+        <div class="foot">
+            Awaiting approval
+        </div>
+    </div>
+
+
+    <div class="stat anchored">
+        <div class="label">Anchored</div>
+
+        <div class="value" id="anchoredTransactions">
+            0
+        </div>
+
+        <div class="foot">
+            Confirmed on blockchain
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= POLICY + INTEGRITY OVERVIEW ================= -->
+
+<section class="overview-grid">
+
+    <div class="panel overview-panel">
+
+        <div class="panel-head">
+            <h2>Policy Evaluation</h2>
+
+            <span class="tag">
+                DECISION ENGINE
+            </span>
+        </div>
+
+        <div class="metric-list">
+
+            <div class="metric-row">
+                <div>
+                    <span class="metric-label">Auto Approval</span>
+                    <span class="metric-desc">
+                        Low-value transactions
+                    </span>
+                </div>
+
+                <strong id="autoApproval">
+                    0
+                </strong>
+            </div>
+
+
+            <div class="metric-row">
+                <div>
+                    <span class="metric-label">Manager Approval</span>
+                    <span class="metric-desc">
+                        Controlled-value transactions
+                    </span>
+                </div>
+
+                <strong id="managerApproval">
+                    0
+                </strong>
+            </div>
+
+
+            <div class="metric-row">
+                <div>
+                    <span class="metric-label">
+                        Multi-Organization
+                    </span>
+
+                    <span class="metric-desc">
+                        High-value transactions
+                    </span>
+                </div>
+
+                <strong id="multiOrganizationApproval">
+                    0
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel overview-panel">
+
+        <div class="panel-head">
+            <h2>Integrity Status</h2>
+
+            <span class="tag">
+                LEDGER AUDIT
+            </span>
+        </div>
+
+        <div class="integrity-overview">
+
+            <div class="integrity-number">
+                <strong id="integrityVerified">
+                    0
+                </strong>
+
+                <span>
+                    Verified Transactions
+                </span>
+            </div>
+
+
+            <div class="integrity-number">
+                <strong id="overviewAnchored">
+                    0
+                </strong>
+
+                <span>
+                    Blockchain Anchored
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CREATE + POLICY ================= -->
+
+<section class="grid2">
+
+    <!-- CREATE TRANSACTION -->
+
+    <div class="panel">
+
+        <div class="panel-head">
+            <h2>Create ERP Transaction</h2>
+
+            <span class="tag">
+                POLICY ENGINE
+            </span>
+        </div>
+
+
+        <form id="transactionForm">
+
+            <label for="transactionId">
+                Transaction ID
+            </label>
+
+            <input
+                id="transactionId"
+                name="transactionId"
+                type="text"
+                placeholder="TXN-2026-0001"
+                required
+            >
+
+
+            <label for="supplier">
+                Supplier
+            </label>
+
+            <input
+                id="supplier"
+                name="supplier"
+                type="text"
+                placeholder="Supplier name"
+                required
+            >
+
+
+            <label for="amount">
+                Amount
+            </label>
+
+            <input
+                id="amount"
+                name="amount"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="5000"
+                required
+            >
+
+
+            <button type="submit">
+                Create Transaction
+            </button>
+
+        </form>
+
+        <div id="transactionMessage"
+             class="message hidden">
+        </div>
+
+    </div>
+
+
+    <!-- POLICY DECISION -->
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <h2>Policy Decision</h2>
+
+            <span class="tag">
+                DYNAMIC
+            </span>
+
+        </div>
+
+
+        <div class="policy-row">
+
+            <span class="k">
+                Rule Set
+            </span>
+
+            <span class="v">
+                threshold-v1
+            </span>
+
+        </div>
+
+<div class="policy-row">
+
+    <span class="k">
+        Policy
+    </span>
+
+    <span
+        id="policyName"
+        class="v">
+        —
+    </span>
+
+</div>
+
+
+        <div class="policy-row">
+
+            <span class="k">
+                Amount Check
+            </span>
+
+            <span class="v">
+
+                <span
+                    id="amountStatus"
+                    class="badge neutral">
+                    waiting
+                </span>
+
+            </span>
+
+        </div>
+
+
+        <div class="policy-row">
+
+            <span class="k">
+                Approval Level
+            </span>
+
+            <span
+                id="approvalLevel"
+                class="v">
+                —
+            </span>
+
+        </div>
+
+
+        <div class="policy-row">
+
+            <span class="k">
+                Outcome
+            </span>
+
+            <span class="v">
+
+                <span
+                    id="policyOutcome"
+                    class="badge neutral">
+                    waiting
+                </span>
+
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= APPROVAL + BLOCKCHAIN ================= -->
+
+<section class="grid2">
+
+    <!-- APPROVAL CENTER -->
+
+    <div class="panel" id="managerApprovalCenter">
+
+        <div class="panel-head">
+
+            <h2>Approval Center</h2>
+
+            <span
+                class="tag"
+                id="approvalCount">
+                0 ITEMS
+            </span>
+
+        </div>
+
+
+        <div id="approvalList">
+
+            <div class="empty-state">
+                No pending transactions
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BLOCKCHAIN RESPONSE -->
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <h2>Blockchain Response</h2>
+
+            <span class="tag">
+                FABRIC PEER
+            </span>
+
+        </div>
+
+
+        <pre
+            id="blockchainResponse"
+            class="json">{
+  "status": "waiting",
+  "network": "Hyperledger Fabric",
+  "channel": "mychannel"
+}</pre>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTEGRITY ================= -->
+
+<section class="panel section-gap">
+
+    <div class="panel-head">
+
+        <h2>Integrity Verification</h2>
+
+        <span class="tag">
+            SHA-256 CROSS-CHECK
+        </span>
+
+    </div>
+
+
+    <div class="integrity">
+
+        <div
+            id="integritySeal"
+            class="seal">
+
+            WAITING
+
+        </div>
+
+
+        <div class="integrity-detail">
+
+            <div class="hash-compare">
+
+                <div class="hash-col">
+
+                    <div class="k">
+                        ERP Transaction Hash
+                    </div>
+
+                    <div
+                        id="erpHash"
+                        class="v">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="hash-col">
+
+                    <div class="k">
+                        Fabric Ledger Hash
+                    </div>
+
+                    <div
+                        id="fabricHash"
+                        class="v">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="hash-col">
+
+                    <div class="k">
+                        Verification
+                    </div>
+
+                    <div
+                        id="hashMatch"
+                        class="v">
+                        —
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="panel">
+
+    <div class="panel-head">
+
+        <h2>Transaction Timeline</h2>
+
+        <span class="tag">
+            AUDIT SEQUENCE
+        </span>
+
+    </div>
+
+
+    <div
+        id="timeline"
+        class="chain">
+
+        <div class="block">
+
+            <div class="bid">
+                STEP 01
+            </div>
+
+            <div class="bhash">
+                ERP Transaction
+            </div>
+
+            <div class="bstatus">
+                CREATED
+            </div>
+
+        </div>
+
+
+        <div class="block">
+
+            <div class="bid">
+                STEP 02
+            </div>
+
+            <div class="bhash">
+                Policy Engine
+            </div>
+
+            <div class="bstatus">
+                EVALUATED
+            </div>
+
+        </div>
+
+
+        <div class="block">
+
+            <div class="bid">
+                STEP 03
+            </div>
+
+            <div class="bhash">
+                Hyperledger Fabric
+            </div>
+
+            <div class="bstatus">
+                ANCHORED
+            </div>
+
+        </div>
+
+
+        <div class="block">
+
+            <div class="bid">
+                STEP 04
+            </div>
+
+            <div class="bhash">
+                SHA-256
+            </div>
+
+            <div class="bstatus">
+                VERIFIED
+            </div>
+
+        </div>
+
+
+        <div class="block">
+
+            <div class="bid">
+                STEP 05
+            </div>
+
+            <div class="bhash">
+                Audit Trail
+            </div>
+
+            <div class="bstatus">
+                COMPLETED
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==================================================
+     NOTIFICATION CENTER
+================================================== -->
+
+<div id="notificationCenter">
+
+    <button
+        id="notificationButton"
+        type="button"
+        aria-label="Notifications"
+    >
+        🔔
+        <span id="notificationBadge">0</span>
+    </button>
+
+    <div
+        id="notificationPanel"
+        style="display:none;"
+    >
+
+        <div class="notification-header">
+            <strong>Notifications</strong>
+
+            <button
+                id="closeNotificationPanel"
+                type="button"
+            >
+                ×
+            </button>
+        </div>
+
+        <div id="notificationList">
+            <div class="notification-empty">
+                No notifications
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+
+<script>
+(function () {
+
+    const rawUser = sessionStorage.getItem("erpUser");
+
+    if (!rawUser) {
+        window.location.href = "/";
+        return;
+    }
+
+    let user;
+
+    try {
+        user = JSON.parse(rawUser);
+    } catch (error) {
+        sessionStorage.removeItem("erpUser");
+        window.location.href = "/";
+        return;
+    }
+
+    document.getElementById("currentUsername").textContent =
+        user.username || "User";
+
+    document.getElementById("currentRole").textContent =
+        user.role || "USER";
+
+    document.getElementById("currentOrganization").textContent =
+        user.organization || "Org1";
+
+    const avatar = document.querySelector(".user-avatar");
+
+    if (avatar && user.username) {
+        avatar.textContent =
+            user.username.charAt(0).toUpperCase();
+    }
+
+    document.getElementById("logoutBtn").addEventListener(
+        "click",
+        function () {
+
+            sessionStorage.removeItem("erpUser");
+            sessionStorage.removeItem("erpToken");
+
+ 
+            window.location.href = "/";
+        }
+    );
+
+/* ==================================================
+   NOTIFICATION CENTER
+================================================== */
+
+async function loadNotifications() {
+
+    const token = sessionStorage.getItem("erpToken");
+
+    if (!token) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/notifications", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (!response.ok) {
+            console.error(
+                "Notification API error:",
+                response.status
+            );
+            return;
+        }
+
+        const data = await response.json();
+
+        const notifications =
+            data.notifications || [];
+
+        const list =
+            document.getElementById("notificationList");
+
+        const badge =
+            document.getElementById("notificationBadge");
+
+        if (!list || !badge) {
+            return;
+        }
+
+        const unreadCount =
+            notifications.filter(
+                notification => !notification.isRead
+            ).length;
+
+        badge.textContent = unreadCount;
+
+        badge.style.display =
+            unreadCount > 0
+                ? "inline-flex"
+                : "none";
+
+        if (!notifications.length) {
+
+            list.innerHTML = `
+                <div class="notification-empty">
+                    No notifications
+                </div>
+            `;
+
+            return;
+        }
+
+        list.innerHTML =
+            notifications.map(
+                notification => `
+                    <div class="notification-item ${
+                        notification.isRead
+                            ? ""
+                            : "unread"
+                    }">
+
+                        <div class="notification-title">
+                            ${notification.title}
+                        </div>
+
+                        <div class="notification-message">
+                            ${notification.message}
+                        </div>
+
+                        <div class="notification-time">
+                            ${new Date(
+                                notification.createdAt
+                            ).toLocaleString()}
+                        </div>
+
+                    </div>
+                `
+            ).join("");
+
+    } catch (error) {
+
+        console.error(
+            "Notification loading failed:",
+            error
+        );
+
+    }
+}
+
+
+/* ==================================================
+   NOTIFICATION PANEL
+================================================== */
+
+const notificationButton =
+    document.getElementById(
+        "notificationButton"
+    );
+
+const notificationPanel =
+    document.getElementById(
+        "notificationPanel"
+    );
+
+const closeNotificationPanel =
+    document.getElementById(
+        "closeNotificationPanel"
+    );
+
+if (
+    notificationButton &&
+    notificationPanel
+) {
+
+    notificationButton.addEventListener(
+        "click",
+        () => {
+
+            notificationPanel.style.display =
+                notificationPanel.style.display === "none"
+                    ? "block"
+                    : "none";
+
+            if (
+                notificationPanel.style.display === "block"
+            ) {
+                loadNotifications();
+            }
+
+        }
+    );
+
+}
+
+if (
+    closeNotificationPanel &&
+    notificationPanel
+) {
+
+    closeNotificationPanel.addEventListener(
+        "click",
+        () => {
+            notificationPanel.style.display =
+                "none";
+        }
+    );
+
+}
+
+loadNotifications();
+
+setInterval(
+    loadNotifications,
+    30000
+);
+
+})();
+</script>
+</body>
+</html>

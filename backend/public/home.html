@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ledger Audit — ERP Blockchain System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #10151b;
+            --panel: #161d25;
+            --panel2: #1c2530;
+            --paper: #ece7da;
+            --muted: #8b93a0;
+            --line: rgba(236,231,218,.10);
+            --green: #3c9782;
+            --green-soft: rgba(60,151,130,.13);
+            --brass: #cf9f52;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(
+                    circle at 80% 10%,
+                    rgba(60,151,130,.12),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 10% 50%,
+                    rgba(207,159,82,.06),
+                    transparent 28%
+                ),
+                var(--bg);
+            color: var(--paper);
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* NAV */
+
+        nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--green);
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            color: var(--green);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+        }
+
+        .brand-name {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav-login {
+            padding: 9px 16px;
+            border: 1px solid rgba(73, 214, 199, 0.45);
+            border-radius: 9px;
+            background: rgba(73, 214, 199, 0.08);
+            color: #49d6c7 !important;
+            font-weight: 700;
+            transition: all .2s ease;
+        }
+
+        .nav-login:hover {
+            background: rgba(73, 214, 199, 0.16);
+            border-color: #49d6c7;
+            transform: translateY(-1px);
+        }
+
+        .nav-links a:hover {
+            color: var(--paper);
+        }
+
+        .nav-signup {
+            padding: 9px 16px;
+            border-radius: 9px;
+            background: #49d6c7;
+            color: #071014 !important;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all .2s ease;
+        }
+
+        .nav-signup:hover {
+            transform: translateY(-1px);
+            opacity: .9;
+        }
+
+
+
+        /* HERO */
+
+        .hero {
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 70px;
+            padding: 80px 0;
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--green);
+            font-size: 11px;
+            letter-spacing: .13em;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(45px, 6vw, 76px);
+            line-height: 1.02;
+            font-weight: 500;
+            letter-spacing: -.035em;
+            margin: 0;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero-description {
+            max-width: 680px;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: var(--bg);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--line);
+            color: var(--paper);
+            background: var(--panel);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* SYSTEM CARD */
+
+        .system-card {
+            background: rgba(22,29,37,.88);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.25);
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .1em;
+            margin-bottom: 20px;
+        }
+
+        .flow {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flow-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            background: var(--panel2);
+            border-radius: 5px;
+        }
+
+        .flow-number {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green-soft);
+            color: var(--green);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+        }
+
+        .flow-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .flow-sub {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .flow-arrow {
+            color: var(--green);
+            text-align: center;
+            height: 25px;
+            padding-top: 5px;
+        }
+
+        /* FEATURES */
+
+        section {
+            padding: 90px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--green);
+            font-size: 10px;
+            letter-spacing: .12em;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 38px;
+            margin: 0 0 14px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 38px;
+        }
+
+        .feature {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 22px;
+        }
+
+        .feature-number {
+            color: var(--brass);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+        }
+
+        .feature h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 21px;
+            margin: 28px 0 10px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* POLICY */
+
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 38px;
+        }
+
+        .policy {
+            padding: 24px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+        }
+
+        .policy-amount {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--brass);
+            font-size: 12px;
+        }
+
+        .policy h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 23px;
+            font-weight: 500;
+            margin: 16px 0 8px;
+        }
+
+        .policy p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* STATUS */
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 38px;
+        }
+
+        .status {
+            padding: 20px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            display: inline-block;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-name {
+            font-size: 12px;
+        }
+
+        .status-value {
+            color: var(--green);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            margin-top: 12px;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .35;
+            }
+        }
+
+        /* CTA */
+
+        .cta {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .cta h2 {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .cta p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 18px auto 30px;
+            line-height: 1.7;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 25px 0;
+            color: var(--muted);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .policy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            .features,
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <div class="brand">
+            <div class="brand-mark">LA</div>
+            <div class="brand-name">Ledger Audit</div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#system">System</a>
+            <a href="#policy">Policy Engine</a>
+            <a href="#status">Network</a>
+            <a href="#" id="navLogin" class="nav-login">Sign In</a>
+            <a href="#" id="navSignup" class="nav-signup">Sign Up</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="hero" style="border-top:0;">
+
+            <div>
+
+                <div class="eyebrow">
+                    ERP BLOCKCHAIN INTEGRITY SYSTEM
+                </div>
+
+                <h1>
+                    Trust every<br>
+                    <span>transaction.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A policy-adaptive blockchain anchoring framework
+                    for enterprise transaction integrity, approval
+                    control and verifiable auditability using
+                    Hyperledger Fabric.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a
+                        href="/dashboard"
+                        class="btn btn-primary">
+                        Launch Live Dashboard →
+                    </a>
+
+                    <a
+                        href="#system"
+                        class="btn btn-secondary">
+                        Explore System
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="system-card">
+
+                <div class="card-label">
+                    LIVE TRANSACTION FLOW
+                </div>
+
+                <div class="flow">
+
+                    <div class="flow-item">
+                        <div class="flow-number">01</div>
+                        <div>
+                            <div class="flow-title">
+                                ERP Transaction
+                            </div>
+                            <div class="flow-sub">
+                                Enterprise data received
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-item">
+                        <div class="flow-number">02</div>
+                        <div>
+                            <div class="flow-title">
+                                Policy Engine
+                            </div>
+                            <div class="flow-sub">
+                                Adaptive approval decision
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-item">
+                        <div class="flow-number">03</div>
+                        <div>
+                            <div class="flow-title">
+                                SHA-256 Hash
+                            </div>
+                            <div class="flow-sub">
+                                Cryptographic fingerprint
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-item">
+                        <div class="flow-number">04</div>
+                        <div>
+                            <div class="flow-title">
+                                Hyperledger Fabric
+                            </div>
+                            <div class="flow-sub">
+                                Immutable blockchain anchor
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-item">
+                        <div class="flow-number">05</div>
+                        <div>
+                            <div class="flow-title">
+                                Integrity Verification
+                            </div>
+                            <div class="flow-sub">
+                                Tamper-evident audit evidence
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="system">
+
+            <div class="section-label">
+                SYSTEM CAPABILITIES
+            </div>
+
+            <h2>
+                Built for verifiable enterprise auditing.
+            </h2>
+
+            <p class="section-description">
+                The system combines conventional ERP processing
+                with adaptive policy evaluation and blockchain-based
+                integrity verification.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-number">01 / POLICY</div>
+                    <h3>Policy-Adaptive</h3>
+                    <p>
+                        Transaction value determines the required
+                        approval path before blockchain anchoring.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-number">02 / HASH</div>
+                    <h3>SHA-256 Anchoring</h3>
+                    <p>
+                        ERP transaction data is represented by a
+                        cryptographic hash before blockchain storage.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-number">03 / FABRIC</div>
+                    <h3>Blockchain Evidence</h3>
+                    <p>
+                        Hyperledger Fabric provides a distributed
+                        ledger for tamper-evident transaction evidence.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-number">04 / AUDIT</div>
+                    <h3>Integrity Verification</h3>
+                    <p>
+                        Original and blockchain records can be
+                        cross-checked to detect unauthorized changes.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="policy">
+
+            <div class="section-label">
+                ADAPTIVE POLICY ENGINE
+            </div>
+
+            <h2>
+                Different transactions,<br>
+                different controls.
+            </h2>
+
+            <p class="section-description">
+                The policy engine dynamically determines the approval
+                requirement according to transaction value.
+            </p>
+
+            <div class="policy-grid">
+
+                <div class="policy">
+                    <div class="policy-amount">
+                        AMOUNT &lt; 10,000
+                    </div>
+
+                    <h3>Auto Approval</h3>
+
+                    <p>
+                        Low-value transactions can proceed directly
+                        to blockchain anchoring.
+                    </p>
+                </div>
+
+                <div class="policy">
+                    <div class="policy-amount">
+                        10,000 — 99,999
+                    </div>
+
+                    <h3>Manager Approval</h3>
+
+                    <p>
+                        Controlled-value transactions require
+                        managerial authorization before anchoring.
+                    </p>
+                </div>
+
+                <div class="policy">
+                    <div class="policy-amount">
+                        ≥ 100,000
+                    </div>
+
+                    <h3>Multi-Organization</h3>
+
+                    <p>
+                        High-value transactions require additional
+                        organizational approval controls.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="status">
+
+            <div class="section-label">
+                INFRASTRUCTURE
+            </div>
+
+            <h2>
+                System components.
+            </h2>
+
+            <p class="section-description">
+                The live dashboard connects the enterprise layer,
+                policy engine, database and blockchain network.
+            </p>
+
+            <div class="status-grid">
+
+                <div class="status">
+                    <div>
+                        <span class="status-dot"></span>
+                        <span class="status-name">
+                            Backend API
+                        </span>
+                    </div>
+
+                    <div class="status-value">
+                        ONLINE
+                    </div>
+                </div>
+
+                <div class="status">
+                    <div>
+                        <span class="status-dot"></span>
+                        <span class="status-name">
+                            PostgreSQL
+                        </span>
+                    </div>
+
+                    <div class="status-value">
+                        CONNECTED
+                    </div>
+                </div>
+
+                <div class="status">
+                    <div>
+                        <span class="status-dot"></span>
+                        <span class="status-name">
+                            Hyperledger Fabric
+                        </span>
+                    </div>
+
+                    <div class="status-value">
+                        NETWORK
+                    </div>
+                </div>
+
+                <div class="status">
+                    <div>
+                        <span class="status-dot"></span>
+                        <span class="status-name">
+                            Integrity Engine
+                        </span>
+                    </div>
+
+                    <div class="status-value">
+                        ACTIVE
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="cta">
+
+            <div class="section-label">
+                LIVE DEMONSTRATION
+            </div>
+
+            <h2>
+                Ready to inspect the ledger?
+            </h2>
+
+            <p>
+                Create an ERP transaction, observe the policy decision,
+                anchor its cryptographic evidence and verify its
+                integrity from the live audit dashboard.
+            </p>
+
+            <a
+                href="/dashboard"
+                class="btn btn-primary">
+                Launch Live Audit Dashboard →
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        LEDGER AUDIT · ERP BLOCKCHAIN SYSTEM · HYPERLEDGER FABRIC
+    </footer>
+
+</div>
+
+
+<!-- ==========================================
+     RBAC LOGIN MODAL
+========================================== -->
+<div id="loginModal" class="login-modal" style="display:none;">
+    <div class="login-card">
+        <button id="closeLogin" class="login-close" type="button">&times;</button>
+
+        <div class="login-header">
+            <span class="login-badge">SECURE ACCESS</span>
+            <h2>Sign in to Ledger Audit</h2>
+            <p>Access the ERP Blockchain Dashboard</p>
+        </div>
+
+        <form id="loginForm">
+            <label for="loginUsername">Username</label>
+<input
+    id="loginUsername"
+    type="text"
+    value="org1manager"
+    placeholder="Enter username"
+    required
+    autocomplete="username"
+>
+            <label for="loginPassword">Password</label>
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter password"
+                required
+                autocomplete="current-password"
+            >
+
+            <div id="loginError" class="login-error"></div>
+
+            <button id="loginSubmit" type="submit" class="login-submit">
+                Sign In
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ==========================================
+     REGISTRATION MODAL
+========================================== -->
+
+<div id="registerModal" class="login-modal" style="display:none;">
+
+    <div class="login-card">
+
+        <button
+            id="closeRegister"
+            class="login-close"
+            type="button">
+            &times;
+        </button>
+
+        <div class="login-header">
+
+            <span class="login-badge">
+                CREATE ACCOUNT
+            </span>
+
+            <h2>
+                Create your ERP account
+            </h2>
+
+            <p>
+                Register as a new enterprise user
+            </p>
+
+        </div>
+
+
+        <form id="registerForm">
+
+            <label for="registerUsername">
+                Name / Username
+            </label>
+
+            <input
+                id="registerUsername"
+                type="text"
+                placeholder="Enter your name"
+                minlength="4"
+                maxlength="30"
+                required
+                autocomplete="username"
+            >
+
+
+            <label for="registerEmail">
+                Email
+            </label>
+
+            <input
+                id="registerEmail"
+                type="email"
+                placeholder="name@example.com"
+                required
+                autocomplete="email"
+            >
+
+
+            <label for="registerPassword">
+                Password
+            </label>
+
+            <input
+                id="registerPassword"
+                type="password"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                required
+                autocomplete="new-password"
+            >
+
+
+            <label for="registerConfirmPassword">
+                Confirm Password
+            </label>
+
+            <input
+                id="registerConfirmPassword"
+                type="password"
+                placeholder="Re-enter your password"
+                minlength="8"
+                required
+                autocomplete="new-password"
+            >
+
+
+            <label for="registerOrganization">
+                Organization
+            </label>
+
+            <select
+                id="registerOrganization"
+                required
+                style="
+                    width:100%;
+                    box-sizing:border-box;
+                    padding:13px 14px;
+                    border-radius:10px;
+                    border:1px solid rgba(255,255,255,.14);
+                    background:#10171c;
+                    color:#fff;
+                "
+            >
+
+                <option value="">
+                    Select organization
+                </option>
+
+                <option value="Org1">
+                    Organization 1
+                </option>
+
+                <option value="Org2">
+                    Organization 2
+                </option>
+
+            </select>
+
+
+            <div
+                id="registerError"
+                class="login-error">
+            </div>
+
+
+            <div
+                id="registerSuccess"
+                style="
+                    min-height:20px;
+                    margin-top:12px;
+                    color:#49d6c7;
+                    font-size:13px;
+                ">
+            </div>
+
+
+            <button
+                id="registerSubmit"
+                type="submit"
+                class="login-submit">
+                Create Account
+            </button>
+
+
+            <button
+                id="backToLogin"
+                type="button"
+                class="login-register-link">
+                Already have an account? Sign In
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<style>
+.login-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-modal.open {
+    display: flex !important;
+}
+
+.login-card {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: min(420px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.login-card {
+    width: min(420px, calc(100% - 32px));
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    background: #10171c;
+    box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    position: relative;
+}
+
+.login-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.login-badge {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    opacity: .7;
+}
+
+.login-header h2 {
+    margin: 10px 0 6px;
+}
+
+.login-header p {
+    margin: 0 0 24px;
+    opacity: .65;
+}
+
+.login-card label {
+    display: block;
+    margin: 14px 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.05);
+    color: white;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: #49d6c7;
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: 0;
+    border-radius: 10px;
+    background: #49d6c7;
+    color: #071013;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.login-submit:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.login-error {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #ff7272;
+    font-size: 13px;
+}
+</style>
+
+<script>
+(function () {
+
+    const modal = document.getElementById("loginModal");
+    const closeBtn = document.getElementById("closeLogin");
+    const form = document.getElementById("loginForm");
+    const errorBox = document.getElementById("loginError");
+    const submitBtn = document.getElementById("loginSubmit");
+    const navLogin = document.getElementById("navLogin");
+    const navSignup = document.getElementById("navSignup");
+
+    function openLogin() {
+        modal.classList.add("open");
+
+        const username =
+            document.getElementById("loginUsername");
+
+        if (username) {
+            setTimeout(function () {
+                username.focus();
+            }, 100);
+        }
+    }
+
+    function closeLogin() {
+        modal.classList.remove("open");
+        errorBox.textContent = "";
+    }
+
+    // Navbar Sign In
+    if (navLogin) {
+        navLogin.addEventListener("click", function (event) {
+            event.preventDefault();
+            openLogin();
+        });
+    }
+
+
+    // Navbar Sign Up
+    if (navSignup) {
+
+        navSignup.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                const loginModal =
+                    document.getElementById("loginModal");
+
+                const registerModal =
+                    document.getElementById("registerModal");
+
+                if (loginModal) {
+                    loginModal.classList.remove("open");
+                    loginModal.style.display = "none";
+                }
+
+                if (registerModal) {
+                    registerModal.style.display = "flex";
+                    registerModal.classList.add("open");
+                }
+
+            }
+        );
+
+    }
+
+
+    // Close button
+    if (closeBtn) {
+        closeBtn.addEventListener("click", closeLogin);
+    }
+
+    // Click outside card
+    if (modal) {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                closeLogin();
+            }
+        });
+    }
+
+    // Login
+    if (form) {
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            errorBox.textContent = "";
+
+            const username =
+                document.getElementById("loginUsername").value.trim();
+
+            const password =
+                document.getElementById("loginPassword").value;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Signing in...";
+
+            try {
+
+                const response = await fetch("/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.error || "Login failed"
+                    );
+                }
+
+                // Save authentication session
+                sessionStorage.setItem(
+                    "erpToken",
+                    data.token
+                );
+
+                // Save logged-in user
+                sessionStorage.setItem(
+                    "erpUser",
+                    JSON.stringify(data.user)
+                );
+
+                // Go to dashboard
+                window.location.href = "/dashboard";
+
+            } catch (error) {
+
+                errorBox.textContent =
+                    error.message || "Login failed";
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Sign In";
+            }
+        });
+    }
+
+})();
+</script>
+
+
+<script>
+(function () {
+
+    const registerForm =
+        document.getElementById("registerForm");
+
+    const registerError =
+        document.getElementById("registerError");
+
+    const registerSuccess =
+        document.getElementById("registerSuccess");
+
+    const registerSubmit =
+        document.getElementById("registerSubmit");
+
+    const registerModal =
+        document.getElementById("registerModal");
+
+    const loginModal =
+        document.getElementById("loginModal");
+
+    const backToLogin =
+        document.getElementById("backToLogin");
+
+
+    // ==============================
+    // Registration
+    // ==============================
+
+    if (registerForm) {
+
+        registerForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                registerError.textContent = "";
+                registerSuccess.textContent = "";
+
+                const username =
+                    document.getElementById(
+                        "registerUsername"
+                    ).value.trim();
+
+                const email =
+                    document.getElementById(
+                        "registerEmail"
+                    ).value.trim();
+
+                const password =
+                    document.getElementById(
+                        "registerPassword"
+                    ).value;
+
+                const confirmPassword =
+                    document.getElementById(
+                        "registerConfirmPassword"
+                    ).value;
+
+                const organization =
+                    document.getElementById(
+                        "registerOrganization"
+                    ).value;
+
+
+                registerSubmit.disabled = true;
+                registerSubmit.textContent =
+                    "Creating account...";
+
+
+                try {
+
+                    const response =
+                        await fetch("/register", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+                            body: JSON.stringify({
+                                username,
+                                email,
+                                password,
+                                confirmPassword,
+                                organization
+                            })
+                        });
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(
+                            data.error ||
+                            "Registration failed"
+                        );
+                    }
+
+
+                    registerSuccess.textContent =
+                        "Registration successful. You can now sign in.";
+
+
+                    registerForm.reset();
+
+
+                    setTimeout(function () {
+
+                        if (registerModal) {
+                            registerModal.classList.remove("open");
+                            registerModal.style.display = "none";
+                        }
+
+                        if (loginModal) {
+                            loginModal.classList.add("open");
+                            loginModal.style.display = "flex";
+                        }
+
+                    }, 1200);
+
+
+                } catch (error) {
+
+                    registerError.textContent =
+                        error.message ||
+                        "Registration failed";
+
+                } finally {
+
+                    registerSubmit.disabled = false;
+                    registerSubmit.textContent =
+                        "Create Account";
+
+                }
+
+            }
+        );
+
+    }
+
+
+    // ==============================
+    // Back to Login
+    // ==============================
+
+    if (backToLogin) {
+
+        backToLogin.addEventListener(
+            "click",
+            function () {
+
+                if (registerModal) {
+                    registerModal.classList.remove("open");
+                    registerModal.style.display = "none";
+                }
+
+                if (loginModal) {
+                    loginModal.classList.add("open");
+                    loginModal.style.display = "flex";
+                }
+
+            }
+        );
+
+    }
+
+})();
+</script>
+
+</body>
+</html>
